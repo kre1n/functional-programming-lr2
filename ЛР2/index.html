@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач — ЛР2 (ФП)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <h1>Список задач</h1>
+
+    <section class="add">
+      <label for="new-task" class="visually-hidden">Новая задача</label>
+      <input id="new-task" type="text" placeholder="Что нужно сделать?" autocomplete="off" />
+      <button id="add-btn" aria-label="Добавить задачу">Добавить</button>
+    </section>
+
+    <section class="filters" aria-label="Фильтры">
+      <button data-filter="all" class="filter active">Все</button>
+      <button data-filter="active" class="filter">Активные</button>
+      <button data-filter="completed" class="filter">Выполненные</button>
+    </section>
+
+    <section class="list" aria-live="polite" aria-label="Список задач">
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+<style>
+  .visually-hidden { position: absolute; left: -9999px; }
+</style>
+</html>
+

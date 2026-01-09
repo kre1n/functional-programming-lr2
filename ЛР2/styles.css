@@ -1,0 +1,92 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(135deg, #0b1020, var(--bg));
+  color: var(--text);
+}
+
+.container {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+h1 { margin: 0 0 16px; font-weight: 700; font-size: 28px; }
+
+.add { display: flex; gap: 8px; }
+.add input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0b1224;
+  color: var(--text);
+}
+.add button {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0b1224;
+  color: var(--text);
+  cursor: pointer;
+}
+.add button:hover { border-color: #334155; }
+
+.filters { display: flex; gap: 8px; margin: 16px 0 8px; }
+.filters .filter {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #0b1224;
+  color: var(--muted);
+  cursor: pointer;
+}
+.filters .filter.active {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+#tasks { list-style: none; padding: 0; margin: 0; }
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0b1224;
+}
+.task + .task { margin-top: 8px; }
+.task .title { display: flex; align-items: center; gap: 10px; }
+.task input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+.task.completed { opacity: .7; }
+.task .name { white-space: pre-wrap; }
+.task .actions { display: flex; gap: 8px; }
+.task .btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0b1224;
+  color: var(--text);
+  cursor: pointer;
+}
+.task .btn:hover { border-color: #334155; }
+.task .btn-danger { border-color: rgba(239, 68, 68, .2); color: #fecaca; }
+.task .btn-danger:hover { border-color: var(--danger); }
+
